@@ -13,6 +13,11 @@ const reducer=(state,action)=>{
                 hits:action.payload.hits,
                 // nbPages:action.payload.nbPages,
             };
+        case "REMOVE_POST":
+            return{
+                ...state,
+                hits:state.hits.filter((curPost)=>curPost.objectID!==action.payload),
+            }
     }
     return state;
 };

@@ -37,12 +37,20 @@ const AppProvider=({children})=>{
         }
     }
 
+    //to remove the post
+    const removePost=(post_ID)=>{
+        dispatch({
+            type:"REMOVE_POST",
+            payload:post_ID,
+        })
+    } 
+
     useEffect(()=>{
     fetchApiData(`${API}query=${state.query}&page=${state.page}`);
     },[])
 
     return(
-        <AppContext.Provider value={{...state}}>
+        <AppContext.Provider value={{...state,removePost}}>
             {children}
         </AppContext.Provider>
     )

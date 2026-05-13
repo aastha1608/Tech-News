@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { useGlobalContext } from './context'
 
 function Stories() {
-  const {hits,isLoading}=useGlobalContext();
+  const {hits,isLoading,removePost}=useGlobalContext();
 
   if(isLoading)
     return(
@@ -25,7 +25,7 @@ function Stories() {
                 </p>
                 <div className="card-button">
                   <a href={url} target="_blank">Read More</a>
-                  <a href="#">Remove</a>
+                  <a href="#" onClick={()=>removePost(objectID)}>Remove</a>
                 </div>
               </div>
             </>
