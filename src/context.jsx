@@ -7,7 +7,7 @@ const initialState={
     isLoading:true,
     page:0,
     nbPages:0,
-    query: "html",
+    query: "CSS",
     hits:[]
 }
 
@@ -45,12 +45,21 @@ const AppProvider=({children})=>{
         })
     } 
 
+    //search
+    const searchPost=(searchQuery)=>{
+        dispatch({
+            type:"SEARCH_QUERY",
+            payload:searchQuery,
+        })
+    } 
+
+    //to call the api func
     useEffect(()=>{
     fetchApiData(`${API}query=${state.query}&page=${state.page}`);
-    },[])
+    },[state.query]);
 
     return(
-        <AppContext.Provider value={{...state,removePost}}>
+        <AppContext.Provider value={{...state,removePost,searchPost}}>
             {children}
         </AppContext.Provider>
     )
