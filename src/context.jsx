@@ -53,13 +53,26 @@ const AppProvider=({children})=>{
         })
     } 
 
+    // pagination
+    const getPrevPage=()=>{
+        dispatch({
+            type:"PREVIOUS_PAGE"
+        })
+    }
+
+    const getNextPage=()=>{
+        dispatch({
+            type:"NEXT_PAGE"
+        })
+    }
+
     //to call the api func
     useEffect(()=>{
     fetchApiData(`${API}query=${state.query}&page=${state.page}`);
-    },[state.query]);
+    },[state.query,state.page]);
 
     return(
-        <AppContext.Provider value={{...state,removePost,searchPost}}>
+        <AppContext.Provider value={{...state,removePost,searchPost,getPrevPage,getNextPage}}>
             {children}
         </AppContext.Provider>
     )

@@ -17,7 +17,7 @@ function Stories() {
         {
           hits.map((curPost)=>{
             const {title,author,objectID,url,num_comments}=curPost;
-            return <>
+            return (
               <div className="card" key={objectID}>
                 <h2>{title}</h2>
                 <p>
@@ -28,7 +28,7 @@ function Stories() {
                   <a href="#" onClick={()=>removePost(objectID)}>Remove</a>
                 </div>
               </div>
-            </>
+            )
           })
         }
       </div>
